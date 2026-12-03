@@ -1,0 +1,50 @@
+#nave{
+    width: 250px;
+    /* transform: rotate(90deg); */
+}
+
+#nave:hover{
+    /* Va la configuración de mi animación */
+    animation-name: mi_animation;
+    animation-duration: 10s;
+    animation-timing-function: ease;
+    animation-iteration-count: infinite;
+    
+}
+
+@keyframes mi_animation{
+    0% {
+        transform:translate(0,0);
+    }
+
+    /* va a la derecha */
+    25% {
+        /* translate(X,Y) */
+        transform:translate(500px, 0);
+    }
+
+    /* giro rotate(deg) me permite girar */
+    30% {
+        transform:translate(500px, 0) rotate(90deg);
+    }
+
+    /* baje */
+    50% {
+        transform:translate(500px, 500px) rotate(180deg);
+    }
+
+    /* Va a la izquierda */
+    75% {
+        transform:translate(0, 500px) rotate(180deg);
+    }
+
+    /* gira hacia arriba */
+    89% {
+        transform:translate(0, 500px) rotate(270deg);
+    }
+
+    /* sube */
+    100% {
+        transform:translate(0, 0) rotate(270deg);
+    }
+}
