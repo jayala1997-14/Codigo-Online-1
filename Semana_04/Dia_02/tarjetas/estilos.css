@@ -9,24 +9,31 @@ body{
     font-family: 'Open Sans', sans-serif;
 }
 
-.cards{
+.cards {
     padding: 50px;
-    text-align: center; /*Centra texto aunque también img*/
-    display: flex;
-    justify-content: space-around;
+    text-align: center;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 300px));
+    justify-content: center;
+    gap: 30px;
+
+    max-width: 1500px;
+    margin: auto;
 }
 
 /* Aquí vienen los estilos de cada carta */
-.card{
+.card {
     height: 400px;
-    width: 300px;
+    width: 100%;
+    min-width: 0;
     background: white;
     border-radius: 5px;
-    margin: 20px;
+    overflow: hidden;
 }
 
 .card-imagen{
-    width: 100%;
+    width: 150%;
     height: 60%;
     overflow: hidden;
     position: relative;
@@ -77,5 +84,38 @@ body{
     /* visibility es una propiedad que no afecta al DOM */
     /* visibility: hidden; */
     /* opacity va de 0 a 1 como un porcentaje */
-    opacity: 0.1;
+    opacity: 0;
+}
+
+/* AQUI COMIENZA LA MAGIA */
+.card:hover .card-imagen{
+    height: 40%;
+}
+
+    /* Cuando pongo el mouse encima de card, modificaré el img que está como primer hijo de card-imagen */
+.card:hover .card-imagen > img{
+    /* brightness permite cambiar el brillo de una imagen de 0 a 1 */
+    filter: brightness(0.5);
+}
+
+.card:hover .card-info {
+    height: 60%;
+}
+
+.card:hover .card_descripcion{
+    visibility: visible;
+    opacity: 1;
+}
+
+.card:hover {
+    /* box-shadow: desplazamientoX desplazamientoY difuminado color */
+    box-shadow: 0 0 20px black;
+    transform: scale(1.05);
+}
+
+/* Y LA CEREZA */
+/* 1.- Selecciona card
+2.- selecciono todos los elementos que estén dentro de card */
+.card, .card *{
+    transition: all 0.5s ease;
 }

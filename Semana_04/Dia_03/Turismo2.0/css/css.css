@@ -1,0 +1,200 @@
+/* Variables en CSS */
+:root{
+    --color-primario:#FB8F1D;
+}
+/* reset */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* border: 1px solid gray; */
+}
+
+/* Agregando fuente local */
+@font-face {
+    /* nombre */
+    font-family: 'Inter';
+    src: url('../assets/font/Inter-Regular.woff');
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* Quitar los estilos de a */
+a{
+    color: black;
+    text-decoration: none;
+}
+
+/* Remover estilos lista */
+ul{
+    list-style-type: none;
+}
+
+.container{
+    max-width: 1000px;
+    padding: 20px;
+    margin: 0 auto;
+    /* Esto aplica para margin y padding */
+    /* marginx2: arribaabajo derechaizquierda */
+    /* marginx3: arriba abajo derecha izquierda */
+}
+
+/* estilos navegación */
+
+nav{
+    display: flex;
+    padding: 10px;
+    justify-content: space-between;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+}
+
+nav > ul{
+    display: flex;
+    align-items: center;
+}
+
+nav > ul > li {
+    margin: 0 5px;
+}
+
+#btn-register {
+    background-color:var(--color-primario);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+#btn-login{
+    background-color: white;
+    border: 1px solid var(--color-primario);
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+/* Estilos Header */
+header{
+    display: flex;
+}
+
+/* header-content izquierda */
+
+.header-content{
+    width: 45%; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 30px;
+}
+
+.header-content > h1{
+    /* font-family: 'Inter'; */
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    /* font-size: 64px; */
+    /* font-size: 4vw; */
+    font-size: calc(100px - 40px);
+}
+
+.header-content > small{
+    font-family: 'Open Sans', sans-serif;
+}
+
+.header-content > input{
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.header-content > button{
+    background-color: var(--color-primario);
+    padding: 12px;
+    color: white;
+    width: 150px;
+    border-radius: 10px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.header-img{
+    width: 55%;
+    padding: 30px;
+}
+
+.header-img > img{
+    max-width: 100%;
+}
+
+/* header > img{
+    width: 55%;
+} */
+
+.destinations{
+    padding: 30px;
+}
+
+.header-destination{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px; 
+}
+
+.header-destination > h3{
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+}
+
+.header-destination > a{
+    font-family: 'Open Sans', sans-serif;
+    font-weight: bold;
+    color: var(--color-primario);
+    font-size: 17px;
+}
+
+.cards{
+    display: flex;
+    justify-content: space-between;
+}
+
+.card{
+    width: 22%;
+    min-height: 280px;
+    position: relative;
+}
+
+.card > img{
+    max-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.place{
+    position: relative;
+    bottom: 55px;
+    background-color: white;
+    width: 70%;
+    padding: 5px;
+    font-family: 'Open Sans', serif;
+    /* border-radius: topleft topright bottomright bottomleft */
+    border-radius: 0 6px 0 0;
+    /* border-top-right-radius: 6px */
+}
+
+.place > h4{
+    font-size: 16px;
+}
+
+@media screen and (max-width: 600px) {
+    header{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .header-content, .header-img{
+        width: 100%;
+    }
+
+    .header-content > h1{
+        font-size: 8vw;
+    }
+}
