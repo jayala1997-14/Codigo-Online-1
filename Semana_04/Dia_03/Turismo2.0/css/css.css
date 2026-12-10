@@ -93,7 +93,11 @@ header{
     font-weight: 700;
     /* font-size: 64px; */
     /* font-size: 4vw; */
-    font-size: calc(100px - 40px);
+
+    /* Es una manera de intentar poner un tamaño de acuerdo a la pantalla */
+    /* font-size: calc(100px - 40px); */
+    /* font-size: calc(min + (max - min) * ((100vw - espacio_costados) / (contenido - espacio_costados))); */
+    font-size: calc(24px + (48 - 32) * ((100vw - 300px) / (1000 - 300)));
 }
 
 .header-content > small{
@@ -158,6 +162,7 @@ header{
 .card{
     width: 22%;
     min-height: 280px;
+    /* aspect-ratio: 0.48; */
     position: relative;
 }
 
@@ -166,11 +171,13 @@ header{
     min-height: 100%;
     object-fit: cover;
     object-position: center;
+    display: block;
 }
 
 .place{
-    position: relative;
-    bottom: 55px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
     background-color: white;
     width: 70%;
     padding: 5px;
@@ -184,6 +191,24 @@ header{
     font-size: 16px;
 }
 
+/* Menu */
+.show-menu-btn, .hide-menu-btn{
+    cursor: pointer;
+    font-size: 30px;
+    display: none;
+}
+
+#check{
+    /* Para esconder ese checkbox */
+    position: absolute;
+    visibility: hidden;
+    z-index: -99;
+}
+
+.menu{
+    transition: 0.5s;
+}
+
 @media screen and (max-width: 600px) {
     header{
         flex-direction: column;
@@ -194,7 +219,66 @@ header{
         width: 100%;
     }
 
-    .header-content > h1{
+    .header-content{
+        height: 300px;
+    }
+
+    /* .header-content > h1{
         font-size: 8vw;
+    } */
+
+    /* cards */
+    .cards{
+        flex-direction: column;
+    }
+
+    .card{
+        width: 100%;
+        margin-bottom: 30px;
+        overflow: hidden;
+    }
+
+    .card > img{
+        width: 100%;
+    }
+    /* menu */
+    .menu{
+        position: fixed;
+        width: 100%;
+        height: 100vh; /*viewport height, en resumen que ocupe toda la pantalla*/
+        background: darkturquoise;
+        top: 0;
+        right: -100%;
+        text-align: center;
+        padding: 100px 0;
+        z-index: 1000;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+        /* transition: 0.5s; */
+    }
+
+    .menu{
+        flex-direction: column;
+    }
+
+    .menu li{
+        padding: 20px;
+    }
+
+    .hide-menu-btn{
+        position: absolute;
+        top: 40px;
+        right: 40px;
+    }
+
+    .hide-menu-btn, .show-menu-btn{
+        display: block;
+    }
+
+    /* checked verifica si está con el aspa el elemento de tipo checkbox */
+    /* ~ este símbolo hace referencia a los elementos que estén después de #check en la estructura, en este caso menú*/
+    #check:checked ~ .menu{
+        right: 0;
     }
 }
